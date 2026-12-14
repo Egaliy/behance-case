@@ -1,0 +1,11 @@
+{
+  "name": "behance-case",
+  "version": "0.1.0",
+  "description": "Turn a live website into a Behance case: screencast, GIF loops, 2800 px modules and a cover. A Claude Code skill.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "author": "Egor Galiy (https://egor.digital)",
+  "engines": { "node": ">=18" },
+  "dependencies": { "playwright": "^1.56.1" }
+}

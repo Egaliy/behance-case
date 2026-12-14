@@ -1,0 +1,37 @@
+/* Devices drawn in CSS at exact proportions, so screens are never stretched.
+   A phone screen is 390x844 (status bar 54 + page 664 + Safari bar 126): the 390x664 mobile captures drop in 1:1.
+   A browser window is a bar + a 16:9 viewport (1440x810), the size of the desktop captures and the recordings. */
+*{margin:0;padding:0;box-sizing:border-box}
+img{display:block}
+
+/* phone: --w is the screen width; everything else follows from it */
+.phone{--w:300px;position:relative;width:calc(var(--w) * 1.075);padding:calc(var(--w) * .0375);border-radius:calc(var(--w) * .175);
+  background:linear-gradient(145deg,#4a4a4f,#1b1b1e 30%,#2c2c30 70%,#5a5a60);
+  box-shadow:inset 0 0 0 calc(var(--w) * .006) rgba(255,255,255,.18),0 calc(var(--w) * .12) calc(var(--w) * .2) rgba(0,0,0,.28),0 calc(var(--w) * .02) calc(var(--w) * .04) rgba(0,0,0,.25)}
+.phone::before{content:"";position:absolute;inset:calc(var(--w) * .012);border-radius:calc(var(--w) * .165);background:#000}
+.phone .scr{position:relative;width:var(--w);aspect-ratio:390/844;border-radius:calc(var(--w) * .135);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.phone .sb{flex:0 0 calc(var(--w) * 54 / 390);display:flex;justify-content:space-between;align-items:center;padding:calc(var(--w) * .022) calc(var(--w) * .085) 0;font:600 calc(var(--w) * .043)/1 -apple-system,'SF Pro Text','Helvetica Neue',sans-serif;letter-spacing:-.01em}
+.phone .sb svg{height:calc(var(--w) * .03);width:auto}
+.phone .isl{position:absolute;left:50%;top:calc(var(--w) * .028);width:calc(var(--w) * .32);height:calc(var(--w) * .094);margin-left:calc(var(--w) * -.16);border-radius:99px;background:#000;z-index:2}
+.phone .pg{flex:0 0 calc(var(--w) * 664 / 390);overflow:hidden;position:relative}
+.phone .pg>img{width:100%;height:auto}
+.phone .pg>img.fill{height:100%;object-fit:cover;object-position:50% 0}
+.phone .sf{flex:1;background:rgba(246,246,246,.96);border-top:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--w) * .03)}
+.phone .url{width:88%;height:calc(var(--w) * .115);border-radius:calc(var(--w) * .03);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;gap:.4em;font:500 calc(var(--w) * .04)/1 -apple-system,'SF Pro Text','Helvetica Neue',sans-serif;color:#111}
+.phone .url svg{height:.85em;width:auto}
+.phone .home{margin-top:auto;margin-bottom:calc(var(--w) * .022);width:36%;height:calc(var(--w) * .013);border-radius:9px;background:#111}
+.phone .btn{position:absolute;width:calc(var(--w) * .012);border-radius:2px;background:#2a2a2e}
+/* a phone floating in 3D keeps true proportions: perspective is projection, not a stretch */
+.tilt{transform:perspective(2400px) rotateY(var(--ry,-14deg)) rotateX(var(--rx,6deg)) rotateZ(var(--rz,0deg))}
+
+/* browser window: bar + viewport (.vp 16:10, .vp.vid 16:9) */
+.br{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)}
+.br .bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#ECECEC;border-bottom:1px solid rgba(0,0,0,.08)}
+.br .bar i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.br .bar i+i{background:#FEBC2E}.br .bar i+i+i{background:#28C840}
+.br .bar b{flex:0 0 auto;margin:0 auto;transform:translateX(-30px);min-width:300px;height:24px;border-radius:7px;background:#fff;font:500 13px/24px -apple-system,'Helvetica Neue',sans-serif;color:#333;text-align:center;padding:0 16px}
+.br .vp{aspect-ratio:1440/900;overflow:hidden;position:relative}
+.br .vp.vid{aspect-ratio:16/9}
+.br .vp>img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* video windows: motion.mjs plays the clip under this element */
+.fr{position:relative;overflow:hidden}
+.fr>img{width:100%;height:100%;object-fit:cover;display:block}

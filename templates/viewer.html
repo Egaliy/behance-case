@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}} · case preview</title>
+<style>
+/* A local stand-in for the Behance project page: the modules stacked with no gap, at most 1400 px wide */
+:root{--ui:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;--mute:#696969}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#191919;font:400 15px/1.45 var(--ui)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e8e8e8;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.bar b{font-weight:600}.bar span{color:var(--mute);font-size:13px}
+.cover{max-width:808px;margin:28px auto;padding:0 16px}.cover img{width:100%;display:block;border-radius:6px}
+.cover p{color:var(--mute);font-size:13px;margin:8px 0 0}
+main{max-width:1400px;margin:0 auto}
+main img,main video{display:block;width:100%;height:auto}
+.bt{background:var(--bg);color:var(--fg);padding:120px max(24px,calc((100% - 760px)/2));font:400 20px/1.6 var(--ui)}
+.bt h2{font:600 34px/1.15 var(--ui);letter-spacing:-.02em;margin:0 0 28px}
+.bt p{margin:0 0 18px}
+.bt dl{display:grid;grid-template-columns:140px 1fr;gap:8px 20px;margin-top:36px;font-size:16px}.bt dt{opacity:.55}.bt dd{margin:0}
+@media (max-width:560px){.bt{padding-block:56px;font-size:17px}.bt h2{font-size:26px}.bt dl{grid-template-columns:84px 1fr}}
+.foot{text-align:center;padding:48px 16px 80px;color:var(--mute);font-size:13px}
+</style></head><body>
+<header class="bar"><b>{{TITLE}}</b><span>{{N}} modules · {{V}} with motion · preview, not published</span></header>
+<div class="cover"><img src="cover.jpg" alt="Cover"><p>Cover, 1616 × 1264. In the feed it shows at 404 × 316.</p></div>
+<main id="c"></main>
+<p class="foot">Upload order and files: upload/ (see upload/README.txt).</p>
+<script>
+const MODS = {{MODS}};
+const c = document.getElementById('c');
+c.innerHTML = MODS.map((m, i) => m.t ? m.t : m.v ? `<video src="${m.v}" poster="${m.p}" muted loop playsinline preload="${i < 3 ? 'auto' : 'metadata'}"></video>` : `<img src="${m.p}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}">`).join('');
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }), { threshold: .2 });
+c.querySelectorAll('video').forEach(v => io.observe(v));
+</script>
+</body></html>

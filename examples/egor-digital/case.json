@@ -1,0 +1,302 @@
+{
+  "slug": "egor-digital",
+  "brief": {
+    "name": "egor.digital",
+    "what": "The portfolio of Egor Galiy, a design engineer who designs and codes interactive websites.",
+    "audience": "Founders and teams with complex AI products who need a site that explains them.",
+    "role": "Design and development",
+    "tech": [
+      "Three.js",
+      "WebGL",
+      "GLSL"
+    ],
+    "focus": [
+      "pinned work arc",
+      "chrome objects",
+      "visitors globe",
+      "live chess board"
+    ],
+    "must": [],
+    "credits": [
+      [
+        "Design and development",
+        "Egor Galiy"
+      ]
+    ],
+    "year": 2026,
+    "awards": [],
+    "creativity": 6,
+    "length": "short",
+    "text": [
+      "egor.digital is the portfolio of Egor Galiy, a design engineer based in Belgrade. One dark page holds the selected work, side projects, the stack, awards and eight years of experience.",
+      "Case cards ride a pinned arc that turns as you scroll. Side projects appear as chrome objects, a globe lights up the countries visitors come from, and a chess board shows the game being played right now."
+    ]
+  },
+  "site": {
+    "url": "https://egor.digital",
+    "wait": 3000,
+    "click": [],
+    "hide": [],
+    "scroll": "native",
+    "sections": [
+      {
+        "name": "hero",
+        "sel": "body > div:nth-of-type(5)"
+      },
+      {
+        "name": "selected-work",
+        "sel": "#selected-work"
+      },
+      {
+        "name": "after-hours",
+        "sel": "body > main > section:nth-of-type(2)"
+      },
+      {
+        "name": "stack",
+        "sel": "body > main > section:nth-of-type(3)"
+      },
+      {
+        "name": "awards",
+        "sel": "body > main > section:nth-of-type(4)"
+      },
+      {
+        "name": "globe",
+        "sel": "body > main > section:nth-of-type(5)"
+      },
+      {
+        "name": "chess",
+        "sel": "body > main > section:nth-of-type(6)"
+      },
+      {
+        "name": "footer",
+        "sel": "body > main > footer"
+      }
+    ],
+    "moments": [
+      {
+        "name": "globe-drag",
+        "steps": [
+          [
+            "scroll",
+            "body > main > section:nth-of-type(5)",
+            0.02
+          ],
+          [
+            "wait",
+            900
+          ],
+          [
+            "drag",
+            [
+              [
+                560,
+                330
+              ],
+              [
+                760,
+                350
+              ],
+              [
+                900,
+                330
+              ]
+            ],
+            2400
+          ],
+          [
+            "wait",
+            1400
+          ]
+        ]
+      }
+    ]
+  },
+  "theme": {
+    "paper": "#0c0b0b",
+    "alt": "#1c1b1b",
+    "accent": "#ff7a1a",
+    "ink": "#f3eee9",
+    "font": "Inter",
+    "display": "Inter",
+    "radius": 0
+  },
+  "modules": [
+    {
+      "type": "walkthrough",
+      "chapter": "Walkthrough",
+      "caption": "The whole page in one scroll, recorded on the live site."
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "statement",
+      "chapter": "Idea",
+      "label": "01 Idea",
+      "title": "I turn complex AI products into interactive websites.",
+      "body": "A design engineer's portfolio has to prove that line on its own, so every block of the page is a small working piece of WebGL."
+    },
+    {
+      "type": "section",
+      "name": "hero",
+      "chapter": "Home",
+      "label": "02 First screen",
+      "title": "A portrait in particles",
+      "body": "The first screen draws the author as a point cloud, with the short version of the story under it.",
+      "clip": "hero",
+      "caption": "The point-cloud portrait on the first screen."
+    },
+    {
+      "type": "section",
+      "name": "selected-work",
+      "chapter": "Home",
+      "label": "03 Selected work",
+      "title": "Work on a pinned arc",
+      "body": "Case cards sit on a curved track. The page holds still while scrolling turns the arc.",
+      "clip": "selected-work",
+      "caption": "Scrolling turns the arc of case cards while the page holds still."
+    },
+    {
+      "type": "loops",
+      "chapter": "Craft",
+      "label": "04 After hours",
+      "title": "Side projects as chrome objects",
+      "items": [
+        {
+          "clip": "after-hours",
+          "label": "Games, a fly-brain experiment, a party",
+          "crop": [
+            400,
+            0,
+            640,
+            810
+          ]
+        },
+        {
+          "clip": "globe-drag",
+          "label": "Drag the globe",
+          "crop": [
+            400,
+            0,
+            640,
+            810
+          ]
+        }
+      ],
+      "caption": "Side projects as chrome objects, and the visitors globe turning under a drag."
+    },
+    {
+      "type": "section",
+      "name": "stack",
+      "chapter": "Home",
+      "label": "05 Stack",
+      "title": "What I design, build and ship with"
+    },
+    {
+      "type": "band",
+      "text": "Design engineer"
+    },
+    {
+      "type": "section",
+      "name": "chess",
+      "chapter": "Home",
+      "label": "06 Live chess",
+      "title": "A game being played right now",
+      "body": "The board mirrors a live game, move by move, next to the author's own rating.",
+      "clip": "chess",
+      "caption": "The board follows a live game move by move."
+    },
+    {
+      "type": "loops",
+      "chapter": "Craft",
+      "label": "07 Recognition",
+      "title": "Awards and where visitors come from",
+      "items": [
+        {
+          "clip": "awards",
+          "label": "Awards",
+          "crop": [
+            400,
+            10,
+            640,
+            360
+          ]
+        },
+        {
+          "clip": "globe",
+          "label": "Visitors from 16 countries",
+          "crop": [
+            400,
+            60,
+            640,
+            360
+          ]
+        }
+      ],
+      "caption": "The awards shelf and the globe of visitors."
+    },
+    {
+      "type": "mobile",
+      "chapter": "Mobile",
+      "label": "08 Mobile",
+      "title": "The same page on a phone",
+      "shots": [
+        "cap/m-hero.png",
+        "cap/m-selected-work.png",
+        "cap/m-after-hours.png",
+        "cap/m-stack.png"
+      ]
+    },
+    {
+      "type": "type",
+      "chapter": "System",
+      "label": "09 Typography"
+    },
+    {
+      "type": "colors",
+      "chapter": "System",
+      "label": "10 Colour",
+      "names": [
+        "Night",
+        "Panel",
+        "Signal",
+        "Paper"
+      ]
+    },
+    {
+      "type": "credits",
+      "chapter": "Credits",
+      "label": "11 Credits",
+      "word": "egor.digital"
+    }
+  ],
+  "cover": {
+    "logo": null,
+    "mobile": "cap/m-after-hours.png"
+  },
+  "post": {
+    "title": "egor.digital: Portfolio of a Design Engineer",
+    "tags": [
+      "WebGL",
+      "Three.js",
+      "Portfolio",
+      "Interactive",
+      "Design Engineer",
+      "Dark UI",
+      "3D",
+      "Creative Coding",
+      "Web Design",
+      "GLSL"
+    ],
+    "fields": [
+      "Web Design",
+      "Interaction Design",
+      "Web Development"
+    ],
+    "tools": [
+      "Three.js",
+      "WebGL",
+      "GLSL"
+    ]
+  }
+}

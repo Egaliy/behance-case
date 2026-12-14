@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+.DS_Store
+.env
+.env.*
+work/
+behance/
+# case working files: recordings, captures and browser profiles stay local
+**/rec/
+**/cap/
+**/scout/
+**/posters/
+**/out/
+# internal notes about the private pipeline, kept local
+PIPELINE.md
