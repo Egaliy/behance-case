@@ -78,6 +78,8 @@ Every case follows the same skeleton, set by [RULES.md](RULES.md):
 | Render | `render.mjs`, `motion.mjs`, `cover.mjs` | Stills at 3x downsampled to 2800 px; motion modules with the video playing under the designed module (difference matting keeps captions and frames on top); the 1616x1264 cover |
 | Package | `preview.py` | Upload folder in order and a local preview page |
 
+For pre-launch layout and interaction checks, see [site-qa](https://github.com/Egaliy/site-qa).
+
 The layout is built from module types ([MODULES.md](MODULES.md)): walkthrough, text, statement, section, loops, mobile, full page, type, colours, band, credits, image and free HTML for art-directed modules.
 
 ## Rules worth knowing
