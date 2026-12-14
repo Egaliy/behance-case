@@ -1,10 +1,29 @@
 # behance-case
 
-A Claude Code skill that turns a live website into a Behance case study. Give it a URL. It asks you about the project, records a full walkthrough screencast and loops of the key interactions, lays the case out in the site's own fonts and colours, and renders a cover, 2800 px modules, GIF and MP4 motion modules and the Behance text block, ready to upload.
+**Record a website once. Build a Behance project, a video and a launch kit.**
 
-![A case built by the skill from egor.digital](examples/egor-digital/hero.gif)
+[Try the browser editor](https://egor.digital/behance-case/) · [Explore the full mockup](https://egor.digital/behance-case/preview.html) · [How I built it](https://egor.digital/blog/behance-case-skill/)
 
-## Quick start
+By [Egor Galiy](https://egor.digital/), design engineer. I originally built this to show the parts of a site that disappear in screenshots. The example includes my point-cloud portrait, curved gallery, chrome objects and a globe you can spin.
+
+![A sample of the output formats](examples/launch-preview.jpg)
+
+## Render the sample without an AI account
+
+Install Node.js 18+, Python 3 and FFmpeg with libx264. Run from a fresh checkout on macOS or Linux.
+
+```bash
+git clone https://github.com/Egaliy/behance-case
+cd behance-case
+bash scripts/setup.sh
+npm run demo
+```
+
+Open **examples/egor-digital/out/launch/index.html** for the local review desk or **playground/index.html** inside that output folder for the screenshot editor. Both work without a server. Re-running will preserve your first output. Choose a new directory with `npm run launch -- examples/egor-digital --out=work/take-2`.
+
+The [launch guide](LAUNCH.md) covers scene selection, the editable story file and nine destinations: Behance, Dribbble, Product Hunt, Instagram, LinkedIn, X, YouTube, GitHub and a Markdown article. The browser editor also lets you export a single PNG from your own image, locally.
+
+## Use Claude Code with a website
 
 ```bash
 git clone https://github.com/Egaliy/behance-case ~/.claude/skills/behance-case
@@ -20,7 +39,11 @@ Claude scouts the site and asks you nine short questions: what it is, your role,
 - `upload/` numbered files in Behance order: cover, the walkthrough video, GIF loops, 2800 px JPG modules, the text block as plain text, and a README with the settings, title, tags, creative fields, tools, description and a caption for every moving file
 - `preview/index.html` the whole post as it will look, to check on a phone before uploading
 
-Nothing is posted anywhere. Uploading to Behance stays your click.
+For the complete set, ask **“Make a launch kit from this website, including a Behance preview and an article.”** The agent prepares launch.json and runs the renderer. Open out/launch/index.html to compare formats, copy text and download local assets.
+
+### Optional Behance publishing
+
+Ask a browser-capable agent to upload a draft or publish a specific reviewed kit to your Behance handle. The [publishing workflow](PUBLISH.md) supplies the file order, settings, hash checks, checkpoints and verification steps. A signed-in browser and an agent with file upload support are required. No API keys or session export. The local queue is tested with fixtures. Live publishing has not been verified on an account. Rendering never posts anything.
 
 ## What a case looks like
 
@@ -61,7 +84,7 @@ The layout is built from module types ([MODULES.md](MODULES.md)): walkthrough, t
 - Video is required: the walkthrough plus a loop for each key moment. Loops ship as GIFs that loop without a jump, because Behance plays GIFs in the feed by themselves and makes a video wait for a click.
 - Only the site's fonts, its palette, its corner radius. Screens are never stretched: devices are drawn in CSS at exact proportions.
 - Facts come from the author or the site. The skill never invents metrics, clients or awards.
-- Analytics are blocked during the run and forms are answered locally, so the site's stats stay clean and no demo form is ever sent.
+- Use staging and synthetic data. Recording mocks most non-GET requests by default and filters known analytics hosts. Real network traffic can still occur.
 - No getting around Cloudflare, logins or captchas.
 
 ## Codex, Cursor and other agents
@@ -70,7 +93,7 @@ The layout is built from module types ([MODULES.md](MODULES.md)): walkthrough, t
 
 ## Requirements
 
-Node 18+, Python 3 with Pillow and NumPy, ffmpeg, and optionally gifsicle for smaller GIFs. Google Chrome if installed (it plays H.264 site videos in recordings), otherwise Playwright's Chromium. macOS and Linux. Recording is slow on purpose: every frame is rendered on a virtual clock, so animations come out smooth on any machine, at roughly 5 to 20 minutes per minute of video.
+Node 18+, Python 3 with Pillow and NumPy, ffmpeg, and optionally gifsicle for smaller GIFs. Google Chrome if installed (it plays H.264 site videos in recordings), otherwise Playwright's Chromium. macOS and Linux. Recording is slow on purpose: every frame is rendered on a virtual clock, so animations come out smooth on supported setups, at roughly 5 to 20 minutes per minute of video.
 
 ## Credits
 

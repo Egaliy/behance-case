@@ -4,4 +4,4 @@ This repository is a skill for making Behance case studies from a live website. 
 
 Read in this order: `SKILL.md` (the steps), `INTAKE.md` (questions to ask the author first), `RULES.md` (what a strong case looks like), `MODULES.md` (the layout building blocks).
 
-Never upload to Behance for the author, never bypass bot protection, and never write facts into the case that the author or the site did not give.
+Use LAUNCH.md for launch kits. For explicit requests to upload a Behance draft or publish a specific project, follow PUBLISH.md using the browser agent. Rendering is local by default. Never bypass bot protection. Never add unsupported claims. Run npm test when changing the tools.

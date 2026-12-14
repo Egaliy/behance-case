@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>behance-case — Website launch kit by Egor Galiy</title>
+<meta name="description" content="Turn a screenshot into a launch graphic in your browser. Explore a 14-module Behance mockup and get Egor Galiy’s open-source workflow for motion and publishing.">
+<link rel="canonical" href="https://egor.digital/behance-case/">
+<meta property="og:title" content="One website. A whole launch kit.">
+<meta property="og:image" content="https://egor.digital/assets/behance-case/cover.jpg">
+<meta property="og:url" content="https://egor.digital/behance-case/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="../favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"behance-case","codeRepository":"https://github.com/Egaliy/behance-case","url":"https://egor.digital/behance-case/","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Egor Galiy","url":"https://egor.digital/"}}</script>
+<style>
+*{box-sizing:border-box}body{background:#101010 radial-gradient(#ffffff10 .8px,transparent 1px) 0 0/16px 16px;color:#f6f4ee;font:16px/1.5 'Helvetica Neue',Arial,sans-serif;margin:0;--a:#ff7a1a;color-scheme:dark}
+main{max-width:1200px;margin:auto;padding:0 4vw 54px}header,.row,nav,.controls,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid #ffffff29}a{color:inherit;text-underline-offset:4px}header a{text-decoration:none}a:hover{color:var(--a)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.5px}.mark{width:28px;height:19px;background:repeating-linear-gradient(90deg,var(--a) 0 5px,transparent 5px 8px);transform:skew(-17deg)}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:22px;margin:40px 0 32px}
+h1{font-size:clamp(46px,6vw,84px);line-height:.97;letter-spacing:-.071em;font-weight:500;margin:0}h1 span{color:var(--a)}
+p{margin:0;color:#c7c3bd;max-width:385px}small,.code{font:12px/1.5 ui-monospace,monospace;letter-spacing:.02em;color:#b5b2ab}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:26px;align-items:start}
+.stage{background:#22211f;border:1px solid #393837;border-radius:14px;overflow:hidden}
+.art{height:clamp(390px,36vw,510px);display:grid;place-items:center;padding:20px;background:repeating-linear-gradient(135deg,#242422 0 1px,#20201e 1px 9px);position:relative}
+canvas{display:block;max-height:100%;max-width:100%;width:auto;height:auto;position:absolute;inset:0;margin:auto;object-fit:contain}
+button,select,input,.button{font:inherit;color:inherit;background:#1e1e1d;border:1px solid #454442;border-radius:9px;padding:11px 13px;max-width:100%;min-width:0}
+button,select,.button{cursor:pointer}button:hover,.button:hover{border-color:#bbb;color:#fff}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #79c9ff;outline-offset:3px}
+.button{text-decoration:none}.primary{background:var(--a);color:#130e08;font-weight:600;border:0;width:100%;padding:15px}.primary:hover{background:#ff9848;color:black}
+.stage .row{padding:12px 16px}.stage button{font-size:14px;padding:7px 11px}.controls{gap:7px}
+nav{gap:7px;margin:0 0 16px}nav button{border-radius:28px;font-size:14px;padding:9px 15px}button[aria-pressed=true]{background:#f6f4ee;color:#151515;border-color:transparent}
+aside{display:grid;gap:13px}label{font-size:13px;color:#c7c3bd;display:grid;gap:6px}input,select{width:100%;font-size:16px;color:#fff}input[type=color]{width:46px;height:42px;padding:4px}aside .row{justify-content:flex-start;gap:8px}
+.swatch{width:30px;height:30px;padding:0;border:2px solid #ffffff70;border-radius:50%}
+h2{font-weight:500;font-size:clamp(28px,3vw,44px);line-height:1.06;letter-spacing:-.05em;margin:0 0 16px}
+.more{border-top:1px solid #ffffff26;margin-top:44px;padding-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.more p{margin-bottom:18px;max-width:510px}.links{margin-top:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13px/1.7 monospace}.cmd{border:1px solid #42413d;background:#1b1b19;border-radius:10px;padding:18px}.cmd button{font-size:14px;margin-top:18px}footer{margin-top:48px;color:#b5b2ab;font-size:14px}
+video{display:block;width:100%;max-height:62vh;margin:18px 0;background:#050505;border-radius:12px}details{margin-top:28px}summary{cursor:pointer;color:var(--a)}#error{color:#ffbd94}
+@media(max-width:800px){.intro{display:grid;margin:28px 0 20px;gap:14px}.grid,.more{grid-template-columns:100%;gap:20px}.grid>div:first-child{display:contents}.grid .links{order:3;margin-top:0}.grid aside{order:2}.stage{order:1}.art{height:clamp(240px,65vw,400px)}.stage .row{padding:10px;gap:6px}.stage button{font-size:13px}nav{gap:5px}nav button{font-size:13px;padding:8px 11px}header{font-size:14px}.intro p{font-size:15px}.more{margin-top:30px}button,input{min-height:40px}.swatch{min-height:30px}}
+</style></head>
+<body><main>
+<header><a class="brand" href="https://egor.digital/"><i class="mark"></i>Egor Galiy</a><a href="https://github.com/Egaliy/behance-case">Source on GitHub ↗</a></header>
+<div class="intro"><h1>One website.<br><span>A whole launch kit.</span></h1>
+<p>Use a frame from my portfolio or choose your own screenshot. Pick a format and download a PNG. Your image stays in this tab.</p></div>
+<nav aria-label="Export format" id="formats"></nav>
+<div class="grid"><div>
+<div class="stage"><div class="art"><canvas id="canvas" width="1600" height="900" aria-label="Editable social graphic"></canvas></div>
+<div class="row"><div class="controls"><button id="prev" aria-label="Previous example">←</button><small id="counter" aria-live="polite"></small><button id="next" aria-label="Next example">→</button><button id="play">Play</button></div><small id="size"></small></div></div>
+<div class="links"><a href="preview.html" class="button">See the full Behance mockup ↗</a><a href="https://egor.digital/blog/behance-case-skill/">How I built it ↗</a></div>
+</div>
+<aside><input id="file" type="file" hidden accept="image/jpeg,image/png,image/webp"><button id="pick">＋ Choose a screenshot</button>
+<label>Project<input id="name" maxlength="34" value="behance-case" autocomplete="off"></label>
+<label>Headline<input id="headline" maxlength="74" autocomplete="off"></label>
+<label>Caption<input id="caption" maxlength="110" autocomplete="off"></label>
+<div class="row" id="colors"><input type="color" id="color" value="#ff7a1a" aria-label="Custom colour"></div>
+<button id="download" class="primary" disabled>Download PNG ↓</button><small id="error" role="status"></small>
+</aside></div>
+<noscript>Enable JavaScript to use the editor. The full source and walkthrough are linked below.</noscript>
+<div class="more"><div><h2>From URL to release folder.</h2>
+<p>I’m <a href="https://egor.digital/">Egor Galiy</a>, a design engineer. I built behance-case to record the things a screenshot misses. The skill interviews you, captures the website and turns named interactions into reusable scenes.</p>
+<p>The browser demo makes one graphic. The local tool also renders motion, a PDF carousel, platform copy and a full project preview. Publishing to Behance is a separate command for a browser agent.</p>
+<a href="https://github.com/Egaliy/behance-case#readme">Get the open-source skill ↗</a></div>
+<div><h2>Run the example.</h2><p>Requires Git, Node.js, Python and FFmpeg. The example uses bundled media. No AI account needed to render it.</p><div class="cmd"><pre id="install">git clone https://github.com/Egaliy/behance-case
+cd behance-case
+bash scripts/setup.sh
+npm run demo</pre><button id="copy">Copy commands</button></div></div></div>
+<details><summary>Watch the generated film and browse the exports</summary>
+<video controls playsinline preload="none" poster="media/poster.jpg" src="media/film.mp4"></video>
+<div class="links"><a href="media/slides.pdf">LinkedIn deck ↗</a><a href="media/vertical.mp4">Vertical video ↗</a><a href="media/shot.mp4">Dribbble edit ↗</a></div></details>
+<footer>behance-case by <a href="https://egor.digital/">Egor Galiy</a> &nbsp; / &nbsp; MIT code &nbsp; / &nbsp; <a href="mailto:egor@egor.digital">egor@egor.digital</a></footer>
+</main><script src="editor.js"></script></body></html>

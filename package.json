@@ -1,11 +1,20 @@
 {
   "name": "behance-case",
   "version": "0.1.0",
-  "description": "Turn a live website into a Behance case: screencast, GIF loops, 2800 px modules and a cover. A Claude Code skill.",
+  "description": "Build Behance cases and multi-channel launch kits from websites, with recorded motion, a local preview and optional AI-assisted Behance publishing.",
   "license": "MIT",
   "type": "module",
   "private": true,
   "author": "Egor Galiy (https://egor.digital)",
-  "engines": { "node": ">=18" },
-  "dependencies": { "playwright": "^1.56.1" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright": "^1.56.1"
+  },
+  "scripts": {
+    "demo": "node scripts/launch.mjs examples/egor-digital && node scripts/playground.mjs",
+    "launch": "node scripts/launch.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
 }

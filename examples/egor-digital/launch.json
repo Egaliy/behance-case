@@ -1,0 +1,33 @@
+{
+  "separate": true,
+  "name": "behance-case",
+  "author": "Egor Galiy",
+  "credits": "Design & development — Egor Galiy, https://egor.digital",
+  "url": "https://github.com/Egaliy/behance-case",
+  "title": "One website, a whole launch kit",
+  "tagline": "Turn a website into a case study and a launch kit",
+  "tech": ["Claude Code", "Playwright", "Node.js", "Python", "FFmpeg"],
+  "summary": "An open-source skill for designers who build websites. Record the interactions once, then turn the same scenes into a Behance project, a vertical video, a slide deck and launch posts. Review everything locally.",
+  "intro": ["I built behance-case to show how a website feels to use. This example takes my portfolio, egor.digital, from the live page to a folder of presentation assets."],
+  "scenes": [
+    {"src":"clips/portrait.mp4","title":"One website. A whole launch kit.","body":"I built an open-source skill for designers who ship websites.","alt":"A pixel portrait on the opening screen of Egor Galiy’s portfolio."},
+    {"src":"clips/gallery.mp4","title":"Record the interaction.","body":"Playwright steps through the page frame by frame. Each scene gets a name.","alt":"A curved gallery of project cards turns as the visitor scrolls."},
+    {"src":"04-section.jpg","title":"Keep the visual identity.","body":"The case picks up the type, colours and spacing of the original page.","alt":"A desktop and a mobile portrait arranged in a dark Behance module."},
+    {"src":"hero.gif","title":"Show the small stuff.","body":"A hover and a drag become loops that can play in the same layout.","alt":"A chrome object and a draggable globe moving inside a case study."},
+    {"src":"11-mobile.jpg","title":"Build the story once.","body":"Export a carousel, a PDF deck, a vertical edit and a set of launch drafts.","alt":"Four mobile screens from the portfolio presented side by side."},
+    {"src":"clips/globe.mp4","title":"Try it on your site.","body":"github.com/Egaliy/behance-case","alt":"The visitors’ globe on egor.digital turns as the pointer drags."}
+  ],
+  "copy": {
+    "linkedin": "I spent about 13 minutes recording 73 seconds of my own portfolio. On purpose.\n\nMy site has a 3D portrait, a curved gallery and a globe you can drag. A screenshot loses the interaction. Real-time recording can lose frames. So I made the browser wait for every frame.\n\nThe useful part came next. If every interaction already has a name, I can reuse it across a Behance case, a vertical cut and a PDF carousel. One recording session, several different edits.\n\nI’ve put the skill on GitHub with a demo built from egor.digital. Which interaction on your own site is hardest to capture?",
+    "x": [
+      "I built an open-source skill that turns a website into a Behance case and a launch kit. Here’s what it made from my own portfolio.",
+      "The hard part was the motion. Recording 73 seconds of egor.digital took about 13 minutes because the browser waited for each frame. A drag, a hover and a scroll each get their own mark.",
+      "Once the scenes have names, I can reuse them in a vertical edit, a gallery or a PDF. Everything lands in a local folder for review. Try the example without a model key:"
+    ],
+    "instagram": "The same website in six frames. Swipe from my portfolio to the layouts made from it. I built behance-case to capture motion, pull out the moments worth showing and make the rest of the formats from the same material. Open source on GitHub, Egaliy/behance-case.\n\n#DesignEngineering #CreativeCoding #WebDesign #Threejs",
+    "dribbble": "I used my portfolio as the test case for a design tool. The orange cover comes from the site’s accent colour. The moving panels come from a frame-by-frame recording. Here’s the result, with the command to try it in the repo.",
+    "producthunt": "I’m Egor, a design engineer. After shipping a website, I kept recording the same interactions for different places. So I built a local tool that gives each moment a name and lets me design around it. Try npm run demo after setup to see the output without connecting an AI account. I’d love to see which sites break the layouts or which export you still make by hand.",
+    "github": "Run the included demo after setup with `npm run demo`. The renderer uses local media. For a new site, the skill interviews you, captures the project and prepares channel-specific files. Nothing gets posted automatically.",
+    "article": "I wanted to show a small gesture on my portfolio. You can grab a globe and spin it to see where visitors come from. Try describing that in a still image.\n\n## A recording with an address book\n\nI gave the drag a name, globe-drag. That name points to a start and end time inside a recording. The layout can now ask for the drag without knowing at which second I reached the globe. When I change an earlier scene and record the page again, the mark moves with it.\n\n## Why a minute of footage takes longer than a minute\n\nI recorded 73 seconds of egor.digital in about 13 minutes. The browser runs on a virtual clock during recording. The page steps forward, renders a frame, and waits for the capture. That trade works for the WebGL scenes on my site. A live server or a third-party video player can still follow a different clock.\n\n## What stays in the designer’s hands\n\nThe first decision is which moment matters. The second is how to frame it. For the globe, I paired the drag with a chrome object in the same module. I wanted someone to see two different ways to interact with a small object.\n\nI render a white window and a black one to work out which pixels belong to the design above the clip. That lets the shadows and frames stay on top while the video plays underneath.\n\n## A second use for the same material\n\nOnce the scene list exists, a short film and a slide deck can share a structure. The slide gets a still and a sentence. The film gets the gesture itself. The final review happens in a local browser, where I can still change the order and decide what stays private."
+  }
+}

@@ -75,6 +75,7 @@ Upload the files in this order. Each GIF plays by itself in the feed; a video wa
 === Captions for the moving files ===
 ''' + '\n'.join(caps) + '\n' if caps else ''))
 tpl = open(os.path.join(ROOT, 'templates', 'viewer.html')).read()
-page = tpl.replace('{{TITLE}}', html.escape(B.get('name', ''))).replace('{{MODS}}', json.dumps(mods)).replace('{{N}}', str(len(mods))).replace('{{V}}', str(sum('v' in m for m in mods)))
+values = dict(TITLE=html.escape(P.get('title') or B.get('name','')), AUTHOR=html.escape(', '.join(str(pair[1]) for pair in B.get('credits',[]) if isinstance(pair,list) and len(pair)>1)), COVER='cover.jpg', README='../upload/README.txt', MODS=json.dumps(mods).replace('<',r'\u003c'), N=str(len(mods)), V=str(sum('v' in m for m in mods)))
+page = re.sub(r'{{(\w+)}}', lambda m: values[m[1]], tpl)
 open(f'{pv}/index.html', 'w').write(page)
 print(f'{len(mods)} modules ({sum("v" in m for m in mods)} motion, {sum("t" in m for m in mods)} text) → {up}, {pv}/index.html')

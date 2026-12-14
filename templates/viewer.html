@@ -1,32 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{{TITLE}} · case preview</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} — Local Behance preview</title>
 <style>
-/* A local stand-in for the Behance project page: the modules stacked with no gap, at most 1400 px wide */
-:root{--ui:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;--mute:#696969}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#191919;font:400 15px/1.45 var(--ui)}
-.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e8e8e8;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.bar b{font-weight:600}.bar span{color:var(--mute);font-size:13px}
-.cover{max-width:808px;margin:28px auto;padding:0 16px}.cover img{width:100%;display:block;border-radius:6px}
-.cover p{color:var(--mute);font-size:13px;margin:8px 0 0}
-main{max-width:1400px;margin:0 auto}
-main img,main video{display:block;width:100%;height:auto}
-.bt{background:var(--bg);color:var(--fg);padding:120px max(24px,calc((100% - 760px)/2));font:400 20px/1.6 var(--ui)}
-.bt h2{font:600 34px/1.15 var(--ui);letter-spacing:-.02em;margin:0 0 28px}
-.bt p{margin:0 0 18px}
-.bt dl{display:grid;grid-template-columns:140px 1fr;gap:8px 20px;margin-top:36px;font-size:16px}.bt dt{opacity:.55}.bt dd{margin:0}
-@media (max-width:560px){.bt{padding-block:56px;font-size:17px}.bt h2{font-size:26px}.bt dl{grid-template-columns:84px 1fr}}
-.foot{text-align:center;padding:48px 16px 80px;color:var(--mute);font-size:13px}
-</style></head><body>
-<header class="bar"><b>{{TITLE}}</b><span>{{N}} modules · {{V}} with motion · preview, not published</span></header>
-<div class="cover"><img src="cover.jpg" alt="Cover"><p>Cover, 1616 × 1264. In the feed it shows at 404 × 316.</p></div>
-<main id="c"></main>
-<p class="foot">Upload order and files: upload/ (see upload/README.txt).</p>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f6;color:#181818;font:15px/1.45 -apple-system,Arial,sans-serif}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;background:white;padding:12px 3%;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:3}
+.logo{font-size:21px;font-weight:750;letter-spacing:-1px}nav{display:flex;gap:4px;flex-wrap:wrap}
+button{border:1px solid #ddd;border-radius:40px;background:white;padding:9px 16px;font:600 14px Arial,sans-serif;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#1256f6;color:white;border-color:#1256f6}
+.wrap{max-width:1400px;margin:auto;background:white}#head{display:flex;align-items:center;gap:14px;padding:24px 3%;overflow-wrap:anywhere}
+#head b{font-size:18px;letter-spacing:-.5px}small{font-size:13px;color:#666}.avatar{background:#161616;color:#fff;border-radius:50%;font-size:20px;min-width:44px;line-height:44px;text-align:center}
+#feed{max-width:404px;margin:36px auto;padding:0 8px}#feed img{width:100%;display:block;border-radius:7px;margin-bottom:12px}#feed b{display:block}
+main img,main video{display:block;width:100%;height:auto}main{overflow-wrap:anywhere}
+.bt{background:var(--bg,#fff);color:var(--fg,#151515);padding:9% 12%;font:400 clamp(16px,1.5vw,21px)/1.55 system-ui;white-space:normal}
+.bt h2{font-size:1.5em;line-height:1.12;letter-spacing:-.03em;margin:0 0 26px}.bt p{margin:0 0 16px;white-space:pre-line}
+.bt dl{display:grid;grid-template-columns:22% 1fr;gap:8px 16px;margin-top:24px;font-size: .85em}.bt dt{opacity:.68}.bt dd{margin:0}
+body[data-view=phone] .wrap{max-width:390px;box-shadow:0 8px 70px #0001}
+body[data-view=phone] .bt{font-size:16px;padding:32px 20px}footer{text-align:center;padding:36px 5% 64px}
+a{color:#1758db}@media(max-width:650px){header{flex-wrap:wrap;gap:8px}.stats{display:none}button{padding:8px 10px}.bt{padding:28px 18px}}
+</style></head>
+<body><header><div class="logo">Bē &nbsp; <small>Local mockup</small></div><nav aria-label="Preview mode"><button data-mode="feed">Feed</button><button data-mode="desktop" aria-pressed="true">Project</button><button data-mode="phone">Phone</button><button id="motion">Pause video</button></nav><small class="stats">{{N}} modules / {{V}} moving</small></header>
+<section id="feed" hidden><img src="{{COVER}}" alt="Project cover"><b>{{TITLE}}</b><small>{{AUTHOR}}</small></section>
+<div class="wrap" id="project"><div id="head"><span class="avatar" aria-hidden="true">✳</span><div><b>{{TITLE}}</b><br><small>{{AUTHOR}}</small></div></div><main id="c"></main><footer>Local simulation. No interaction here changes your account.<br><a href="{{README}}">Open upload notes</a></footer></div>
 <script>
-const MODS = {{MODS}};
-const c = document.getElementById('c');
-c.innerHTML = MODS.map((m, i) => m.t ? m.t : m.v ? `<video src="${m.v}" poster="${m.p}" muted loop playsinline preload="${i < 3 ? 'auto' : 'metadata'}"></video>` : `<img src="${m.p}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}">`).join('');
-const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }), { threshold: .2 });
-c.querySelectorAll('video').forEach(v => io.observe(v));
-</script>
-</body></html>
+const MODS={{MODS}};
+const area=document.getElementById('c'),feed=document.getElementById('feed'),project=document.getElementById('project'),motion=document.getElementById('motion');
+for(const m of MODS){
+ if(m.t){const t=document.createElement('template');t.innerHTML=m.t;area.append(t.content);continue}
+ const el=document.createElement(m.v?'video':'img');el.src=m.v||m.p;
+ if(m.v){if(m.p)el.poster=m.p;el.muted=true;el.loop=true;el.playsInline=true;el.preload='metadata';el.setAttribute('aria-label',m.alt||'Motion preview')}
+ else{el.alt=m.alt||'';el.loading='lazy'}area.append(el)
+}
+let paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=new Set(),videos=[...area.querySelectorAll('video')];
+function update(){
+ motion.hidden=!videos.length;motion.textContent=paused?'Play video':'Pause video';
+ videos.forEach(v=>{if(!paused&&!project.hidden&&seen.has(v)) v.play().catch(()=>v.controls=true);else v.pause()})
+}
+const io=new IntersectionObserver(es=>{for(const x of es)x.isIntersecting?seen.add(x.target):seen.delete(x.target);update()});
+videos.forEach(v=>io.observe(v));motion.onclick=()=>{paused=!paused;update()};update();
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{
+ document.body.dataset.view=b.dataset.mode;project.hidden=b.dataset.mode==='feed';feed.hidden=!project.hidden;
+ document.querySelectorAll('button[data-mode]').forEach(x=>x.setAttribute('aria-pressed',b===x));scrollTo(0,0);update();
+});
+</script></body></html>

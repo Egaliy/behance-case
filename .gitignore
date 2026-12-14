@@ -13,3 +13,6 @@ behance/
 **/out/
 # internal notes about the private pipeline, kept local
 PIPELINE.md
+
+.behance-*.json
+.kit-*/
