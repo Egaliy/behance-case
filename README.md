@@ -4,12 +4,12 @@
 
 [Try the browser editor](https://egor.digital/behance-case/) · [Explore the full mockup](https://egor.digital/behance-case/preview.html) · [How I built it](https://egor.digital/blog/behance-case-skill/)
 
-By [Egor Galiy](https://egor.digital/), design engineer. I originally built this to show the parts of a site that disappear in screenshots. Explore [seven studio projects](https://egor.digital/behance-case/#projects) made with this workflow, with 143 modules including 33 motion clips. Switch between the feed, desktop and phone views.
+By [Egor Galiy](https://egor.digital/), design engineer. I originally built this to show the parts of a site that disappear in screenshots. Explore [the five public examples](https://egor.digital/behance-case/#projects) made with this workflow: 116 modules, 29 with motion. Switch between the feed, desktop and phone views.
 
-| [Akai Ito](https://egor.digital/behance-case/preview.html) | [Diamante](https://egor.digital/behance-case/diamante-v5.html) | [Fluently](https://egor.digital/behance-case/fluently-v4.html) |
+| [Akai Ito](https://egor.digital/behance-case/preview.html) | [Diamante](https://egor.digital/behance-case/diamante-v5.html) | [FAERS](https://egor.digital/behance-case/faers-v4.html) |
 |---|---|---|
-| [![Akai Ito](https://egor.digital/behance-case/media/akai-ito-v5-cover.jpg)](https://egor.digital/behance-case/preview.html) | [![Diamante](https://egor.digital/behance-case/media/diamante-v5-cover.jpg)](https://egor.digital/behance-case/diamante-v5.html) | [![Fluently](https://egor.digital/behance-case/media/fluently-v4-cover.jpg)](https://egor.digital/behance-case/fluently-v4.html) |
-| 39 modules | 34 modules | 12 modules |
+| [![Akai Ito](https://egor.digital/behance-case/media/akai-ito-v5-cover.jpg)](https://egor.digital/behance-case/preview.html) | [![Diamante](https://egor.digital/behance-case/media/diamante-v5-cover.jpg)](https://egor.digital/behance-case/diamante-v5.html) | [![FAERS](https://egor.digital/behance-case/media/faers-v4-cover.jpg)](https://egor.digital/behance-case/faers-v4.html) |
+| 39 modules | 34 modules | 15 modules |
 
 Studio projects by ubernatural. These are presentation previews. The MIT license covers the code only.
 
@@ -52,7 +52,7 @@ Ask a browser-capable agent to upload a draft or publish a specific reviewed kit
 
 ## What a case looks like
 
-The gallery also includes [LOFT Thirty One](https://egor.digital/behance-case/loft-thirty-one-v4.html), [FAERS](https://egor.digital/behance-case/faers-v4.html), [250 Broadway](https://egor.digital/behance-case/250-broadway-v4.html) and [59 Maiden Lane](https://egor.digital/behance-case/59-maiden-lane-v4.html). The offline installation test uses my own portfolio footage so no studio assets have to be redistributed with the code.
+The gallery also includes [250 Broadway](https://egor.digital/behance-case/250-broadway-v4.html) and [59 Maiden Lane](https://egor.digital/behance-case/59-maiden-lane-v4.html). The offline installation test uses my own portfolio footage so no studio assets have to be redistributed with the code.
 
 Every case follows the same skeleton, set by [RULES.md](RULES.md):
 
